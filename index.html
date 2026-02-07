@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Rose Day for Samira 🌹</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+<style>
+
+body{
+
+  margin:0;
+
+  font-family:'Segoe UI',sans-serif;
+
+  background:linear-gradient(135deg,#6a001f,#b1124d,#e91e63);
+
+  color:#fff;
+
+  min-height:100vh;
+
+  overflow:hidden;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+}
+
+.card{
+
+  width:92%;
+
+  max-width:440px;
+
+  background:rgba(255,255,255,0.12);
+
+  backdrop-filter:blur(12px);
+
+  border-radius:24px;
+
+  padding:26px;
+
+  box-shadow:0 25px 50px rgba(0,0,0,.45);
+
+  z-index:2;
+
+}
+
+h2{text-align:center;margin-top:0}
+
+p{text-align:center;line-height:1.6;font-size:15px}
+
+button,input{
+
+  width:100%;
+
+  padding:12px;
+
+  border:none;
+
+  border-radius:14px;
+
+  margin-top:12px;
+
+  font-size:15px;
+
+}
+
+button{
+
+  background:#fff;
+
+  color:#b1124d;
+
+  font-weight:600;
+
+  cursor:pointer;
+
+}
+
+input{text-align:center}
+
+.rose-big{
+
+  font-size:42px;
+
+  text-align:center;
+
+}
+
+.roses button{
+
+  margin-top:8px;
+
+}
+
+.footer{
+
+  position:fixed;
+
+  bottom:10px;
+
+  left:12px;
+
+  font-size:12px;
+
+  opacity:.75;
+
+  z-index:2;
+
+}
+
+
+
+/* Rose petals */
+
+.petal{
+
+  position:fixed;
+
+  top:-40px;
+
+  font-size:18px;
+
+  animation:fall linear infinite;
+
+  opacity:.8;
+
+}
+
+@keyframes fall{
+
+  to{
+
+    transform:translateY(110vh) rotate(360deg);
+
+  }
+
+}
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="card" id="app"></div>
+
+<div class="footer">Made by Mehboob 💙</div>
+
+
+
+<!-- Background music -->
+
+<audio id="bgm" loop>
+
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+
+</audio>
+
+
+
+<script>
+
+const app=document.getElementById("app");
+
+const music=document.getElementById("bgm");
+
+let step=1;
+
+
+
+/* petals */
+
+function petals(){
+
+  for(let i=0;i<20;i++){
+
+    let p=document.createElement("div");
+
+    p.className="petal";
+
+    p.innerHTML="🌹";
+
+    p.style.left=Math.random()*100+"vw";
+
+    p.style.animationDuration=(5+Math.random()*5)+"s";
+
+    document.body.appendChild(p);
+
+  }
+
+}
+
+
+
+/* screens */
+
+function load(){
+
+
+
+/* STEP 1 – VAULT */
+
+if(step===1){
+
+app.innerHTML=`
+
+<h2>🔐 Digital Rose Vault</h2>
+
+<p>
+
+A rose for <b>Samira 🌹</b><br>
+
+This vault opens only with<br>
+
+our secret password
+
+</p>
+
+<input id="pass" placeholder="Enter password">
+
+<button onclick="check()">Unlock 🌹</button>
+
+`;
+
+}
+
+
+
+/* STEP 2 – UNLOCK */
+
+if(step===2){
+
+music.play();
+
+petals();
+
+app.innerHTML=`
+
+<div class="rose-big">🌹</div>
+
+<h2>Unlocked ❤️</h2>
+
+<p>
+
+This rose won’t fade,<br>
+
+just like my love for you.
+
+</p>
+
+<button onclick="next()">Next ➜</button>
+
+`;
+
+}
+
+
+
+/* STEP 3 – 7 ROSES */
+
+if(step===3){
+
+app.innerHTML=`
+
+<h2>7 Roses – 7 Feelings</h2>
+
+<div class="roses">
+
+<button onclick="msg('Red rose ❤️ – My love for you')">🌹 Red</button>
+
+<button onclick="msg('Pink rose 💗 – My care for you')">🌸 Pink</button>
+
+<button onclick="msg('White rose 🤍 – My trust in you')">🤍 White</button>
+
+<button onclick="msg('Yellow rose 💛 – My friendship with you')">🌼 Yellow</button>
+
+<button onclick="msg('Orange rose 🧡 – Soft desire')">🧡 Orange</button>
+
+<button onclick="msg('Lavender rose 💜 – Love at first sight')">💜 Lavender</button>
+
+<button onclick="msg('Black rose 🖤 – I choose you in every life')">🖤 Black</button>
+
+</div>
+
+<button onclick="next()">Continue 🌹</button>
+
+`;
+
+}
+
+
+
+/* STEP 4 – WHICH ROSE IS ME */
+
+if(step===4){
+
+app.innerHTML=`
+
+<h2>Mini Game 🎮</h2>
+
+<p>Which rose is <b>ME</b>?</p>
+
+<button onclick="wrong()">🌹 Red Rose</button>
+
+<button onclick="right()">💙 Blue Rose</button>
+
+<button onclick="wrong()">🌸 Pink Rose</button>
+
+`;
+
+}
+
+
+
+/* STEP 5 – PUZZLE */
+
+if(step===5){
+
+app.innerHTML=`
+
+<h2>Puzzle 🧩</h2>
+
+<p>
+
+Unscramble this 👇<br><br>
+
+<b>S A M I R A + R O S E</b>
+
+</p>
+
+<input id="pz" placeholder="Your answer">
+
+<button onclick="puzzle()">Check 🌹</button>
+
+`;
+
+}
+
+
+
+/* STEP 6 – LETTER */
+
+if(step===6){
+
+app.innerHTML=`
+
+<h2>Rose Letter 💌</h2>
+
+<p>
+
+Some roses are given,<br>
+
+some are thrown away,<br><br>
+
+but you are the rose<br>
+
+I chose to protect forever.
+
+</p>
+
+<button onclick="next()">Next ❤️</button>
+
+`;
+
+}
+
+
+
+/* STEP 7 – PROMISE */
+
+if(step===7){
+
+app.innerHTML=`
+
+<h2>Rose Promises 💍</h2>
+
+<p>
+
+I’ll choose you on bad days too.<br>
+
+I’ll protect your smile.<br>
+
+I’ll grow with you.
+
+</p>
+
+<button onclick="next()">Final 🌹</button>
+
+`;
+
+}
+
+
+
+/* STEP 8 – END */
+
+if(step===8){
+
+app.innerHTML=`
+
+<div class="rose-big">🌹</div>
+
+<h2>Happy Rose Day</h2>
+
+<p>
+
+Samira,<br><br>
+
+You are my today,<br>
+
+and all my tomorrows ❤️
+
+</p>
+
+`;
+
+}
+
+
+
+}
+
+
+
+function check(){
+
+let v=document.getElementById("pass").value.trim();
+
+if(v==="2828"){
+
+ step=2;load();
+
+}else{
+
+ alert("Wrong password 😅");
+
+}
+
+}
+
+
+
+function msg(t){alert(t);}
+
+function next(){step++;load();}
+
+function wrong(){alert("Nope 😜 Try again");}
+
+function right(){alert("Correct 💙");next();}
+
+function puzzle(){
+
+let v=document.getElementById("pz").value.toUpperCase().trim();
+
+if(v==="SAMIRA ROSE"){
+
+ next();
+
+}else{
+
+ alert("Think again 😌");
+
+}
+
+}
+
+
+
+load();
+
+</script>
+
+
+
+</body>
+
+</html>
